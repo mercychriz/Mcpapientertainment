@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCPAPI Entertainment | World-Class Comedy Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-black: #121212;
+            --secondary-black: #1e1e1e;
+            --primary-gold: #D4AF37;
+            --secondary-gold: #FFD700;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-gold);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-gold);
+            color: var(--primary-black);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        
+        .logo-text span {
+            color: var(--text-light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/papi5.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary-gold);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--secondary-black);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            height: 300px;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-gold);
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Events Section */
+        .events {
+            padding: 100px 0;
+            background-color: var(--secondary-black);
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            background-color: var(--primary-black);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+        
+        .event-date {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-gold);
+            color: var(--primary-black);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .event-details {
+            padding: 20px;
+        }
+        
+        .event-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-gold);
+        }
+        
+        .event-location {
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .event-details p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+        
+        /* SDG Section */
+          .sdg {
+            padding: 100px 0;
+            background-color: var(--primary-black);
+        }
+        
+        .sdg-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .sdg-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .sdg-content p {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .sdg-item {
+            background-color: var(--secondary-black);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .sdg-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .sdg-item i {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+        
+        .sdg-item h4 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .sdg-item p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .sdg-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .sdg-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .sdg-item:hover .sdg-image img {
+            transform: scale(1.05);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--secondary-black);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .contact-info p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-details i {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 20px;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-black);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: var(--text-light);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-black);
+            border-radius: 50%;
+            color: var(--primary-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-gold);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            width: 100%;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-black);
+                transition: left 0.3s ease;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 30px;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">MCP<span>API</span></div>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#sdg">SDG Goals</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Laughter With <span>Purpose</span></h1>
+            <p>MCPAPI Entertainment brings world-class comedy events that blend humor with meaningful lifestyle messages, promoting SDG goals through entertainment.</p>
+            <a href="#events" class="btn">View Upcoming Events</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Making a Difference Through Comedy</h3>
+                    <p>Based in Abuja, MCPAPI Entertainment is at the forefront of combining world-class comedy with meaningful social messaging. We believe in the power of laughter to bring people together and create positive change.</p>
+                    <p>Our events are carefully crafted to not only entertain but also to educate and inspire our audiences towards achieving the Sustainable Development Goals (SDGs).</p>
+                    <p>With a talented roster of comedians and performers, we deliver unforgettable experiences that leave our audiences both laughing and thinking.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+                <div class="about-image">
+                    <img src="images/papi3.jpg" alt="Comedy Show">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Previous Events</h2>
+                <p>Relive the laughter from our past successful events</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Performer 1 -->
+                <div class="gallery-item">
+                    <img src="images/Monica.jpg" alt="Monica">
+                    <div class="gallery-overlay">
+                        <h3>MC Monica</h3>
+                        <p>The set Time 2023</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 2 -->
+                <div class="gallery-item">
+                    <img src="images/Monica2.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                
+                <!-- Performer 3 -->
+                <div class="gallery-item">
+                    <img src="images/kenny.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Kenny Black </h3>
+                        <p> The set time 2023</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 4 -->
+                <div class="gallery-item">
+                    <img src="images/craxeclown.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                      <h3>Dr. Craze and Brother Shaggy</h3>
+                        <p>The Rebirth</p>
+                       
+                    </div>
+                </div>
+                
+                <!-- Performer 5 -->
+                <div class="gallery-item">
+                    <img src="images/crowd.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                       
+                    </div>
+                </div>
+                
+                <!-- Performer 6 -->
+                <div class="gallery-item">
+                    <img src="images/Smile.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Moment of Laughter</h3>
+                        <p>The Rebirth 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 7 -->
+                <div class="gallery-item">
+                    <img src="images/magnito.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Magnito</h3>
+                        <p>The Rebirth 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 8 -->
+                <div class="gallery-item">
+                    <img src="images/Dande.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Dan de Humero</h3>
+                        <p>The Rebirth 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 9 -->
+                <div class="gallery-item">
+                    <img src="images/Josh.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Dr. Craze and Josh</h3>
+                        <p>The Rebirth 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 10 -->
+                <div class="gallery-item">
+                    <img src="images/fash.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Fashion Runway</h3>
+                        <p>The Rebirth, 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 11 -->
+                <div class="gallery-item">
+                    <img src="images/papi4.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>MC Papi</h3>
+                        <p>The Rebirth, 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 12 -->
+                <div class="gallery-item">
+                    <img src="images/papi3.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>The Rebirth, 2024</h3>
+                    </div>
+                </div>
+                
+                <!-- Performer 13 -->
+                <div class="gallery-item">
+                    <img src="images/papipic.png" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>lifestyle King</h3>
+                        <p>The Rebirth, 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 14 -->
+                <div class="gallery-item">
+                    <img src="images/dance.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>Dance Performance</h3>
+                        <p>The Rebirth, 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Performer 15 -->
+                <div class="gallery-item">
+                    <img src="images/papi2.jpg" alt="Comedian">
+                    <div class="gallery-overlay">
+                        <h3>MC Papi</h3>
+                        <p>The Rebirth, 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Join us for our next unforgettable comedy experiences</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="images/settime.jpg" alt="Comedy Night">
+                        <span class="event-date">Oct 29, 2023 | 7:00 PM</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>The Set Time</h3>
+                        <span class="event-location"><i class="fas fa-map-marker-alt"></i> Congress Hall, Transcorp Hilton Abuja</span>
+                        <p>An evening of comedy focused on promoting health and well-being (SDG 3) with top comedians from across Africa.</p>
+                        <a href="#" class="btn">Get Tickets</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="images/Rebirth.jpg" alt="Comedy Show">
+                        <span class="event-date">Oct 27, 2024 | 6:00 PM</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>The Rebirth</h3>
+                        <span class="event-location"><i class="fas fa-map-marker-alt"></i> Congress Hall, Transcorp Hilton Abuja</span>
+                        <p>A special show promoting Fashion in Abuja.</p>
+                        <a href="#" class="btn">Get Tickets</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="images/power.jpg" alt="Comedy Event">
+                        <span class="event-date">Oct 26, 2025 | 8:00 PM</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>The Power of Three</h3>
+                        <span class="event-location"><i class="fas fa-map-marker-alt"></i>Congress Hall, Transcorp Hilton Abuja</span>
+                        <p>Laugh while learning about climate action (SDG 13) with performances that highlight environmental issues.</p>
+                        <a href="#" class="btn">Get Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SDG Section -->
+    <section class="sdg" id="sdg">
+        <div class="container">
+            <div class="section-title">
+                <h2>SDG Goals We Support</h2>
+                <p>Promoting health, well-being, and sustainable fashion through entertainment</p>
+            </div>
+            <div class="sdg-content">
+                <h3>Promoting Sustainable Development Through Entertainment</h3>
+                <p>At MCPAPI Entertainment, we integrate the United Nations Sustainable Development Goals into our events, using comedy and fashion as powerful tools to raise awareness and inspire action on critical global issues. Our unique approach combines laughter with meaningful messages to create lasting impact.</p>
+                
+                <div class="sdg-grid">
+                    <div class="sdg-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Good Health and Well-being</h4>
+                        <p>We promote mental and physical health through laughter therapy, wellness workshops, and health-focused comedy events that address important health issues in an engaging way.</p>
+                        <div class="sdg-image">
+                            <img src="images/sdgs.jpg" alt="Health and Well-being">
+                        </div>
+                    </div>
+                    
+                    <div class="sdg-item">
+                        <i class="fas fa-tshirt"></i>
+                        <h4>Sustainable Fashion</h4>
+                        <p>Our events feature fashion runways showcasing sustainable designs from local artisans, promoting ethical fashion practices and supporting the growth of eco-friendly fashion industries in Nigeria.</p>
+                        <div class="sdg-image">
+                            <img src="images/fashion.jpg" alt="Fashion Runway">
+                        </div>
+                    </div>
+                    
+                    <div class="sdg-item">
+                        <i class="fas fa-hands-helping"></i>
+                        <h4>Community Impact</h4>
+                        <p>We collaborate with local communities, providing platforms for emerging designers and health advocates while raising funds for health initiatives and sustainable fashion startups.</p>
+                        <div class="sdg-image">
+                            <img src="images/culture.jpg" alt="Community Impact">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about our events or want to collaborate? Reach out to us and our team will get back to you as soon as possible.</p>
+                    
+                    <div class="contact-details">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Dabo plaza Garki, Abuja, Nigeria</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <span>+234 904 672 7266</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>OsazeAikhionbare@yahoo.com</span>
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">MCPAPI</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#events">Events</a>
+                <a href="#sdg">SDG Goals</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/share/1GYDG7pgnU/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@mcpapicomedian1?_t=ZM-8zBoq7vUzUE&_r=1"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/mcpapicomedian?igsh=MTR2MnFnYmF3bDJpYw=="><i class="fab fa-instagram"></i></a>
+                <a href="www.youtube.com/@mcpapicomedian"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 MCPAPI Entertainment. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const nav = document.getElementById('nav');
+        
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            });
+        }
+        
+        // Scroll Animation
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+                header.style.background = 'rgba(18, 18, 18, 0.95)';
+            } else {
+                header.style.boxShadow = 'none';
+                header.style.background = 'rgba(18, 18, 18, 0.95)';
+            }
+        });
+
+        // Gallery item animation
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
